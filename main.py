@@ -8,6 +8,7 @@
 # Revision history:
 # - Original email analysis functionality developed by the team.
 # - Updated UI layout, colours, fonts and spacing.
+# - Improved window resizing and section layout.
 # UI revision assistance: ChatGPT.
 
 import tkinter as tk
@@ -114,8 +115,8 @@ BORDER = "#CBD5E1"
 # Main window
 root = tk.Tk()
 root.title("AI Email Summarizer")
-root.geometry("850x750")
-root.minsize(600, 600)
+root.geometry("850x850")
+root.minsize(650, 700)
 root.configure(bg=BG)
 
 
@@ -166,8 +167,15 @@ tk.Label(
 content = tk.Frame(root, bg=BG)
 content.pack(fill=tk.BOTH, expand=True, padx=20, pady=12)
 
+# Distribute available space between the sections
+content.columnconfigure(0, weight=1)
+content.rowconfigure(0, weight=1)
+content.rowconfigure(1, weight=0)
+content.rowconfigure(2, weight=1)
+content.rowconfigure(3, weight=1)
 
-def create_section(title, description):
+
+def create_section(title, description, row):
     """Create a labelled section for the application interface."""
     section = tk.Frame(
         content,
@@ -175,7 +183,13 @@ def create_section(title, description):
         highlightbackground=BORDER,
         highlightthickness=1
     )
-    section.pack(fill=tk.BOTH, expand=True, pady=(0, 8))
+
+    section.grid(
+        row=row,
+        column=0,
+        sticky="nsew",
+        pady=(0, 8)
+    )
 
     tk.Label(
         section,
@@ -227,15 +241,21 @@ def create_text_area(parent, height):
 # Email input
 input_section = create_section(
     "Email Input",
-    "Paste the email you would like to analyze."
+    "Paste the email you would like to analyze.",
+    0
 )
 
-email_input = create_text_area(input_section, 6)
+email_input = create_text_area(input_section, 4)
 
 
 # Action buttons
 button_frame = tk.Frame(content, bg=BG)
-button_frame.pack(fill=tk.X, pady=(0, 10))
+button_frame.grid(
+    row=1,
+    column=0,
+    sticky="ew",
+    pady=(0, 10)
+)
 
 analyze_button = tk.Button(
     button_frame,
@@ -273,16 +293,18 @@ clear_button.pack(side=tk.LEFT)
 # Summary output
 summary_section = create_section(
     "Email Summary",
-    "View the AI-generated summary of your email."
+    "View the AI-generated summary of your email.",
+    2
 )
 
-summary_output = create_text_area(summary_section, 5)
+summary_output = create_text_area(summary_section, 4)
 
 
 # Spam detection output
 spam_section = create_section(
     "Spam Detection",
-    "Review the classification, risk level and spam score."
+    "Review the classification, risk level and spam score.",
+    3
 )
 
 spam_output = create_text_area(spam_section, 4)
